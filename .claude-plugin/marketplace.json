@@ -1,0 +1,22 @@
+{
+  "name": "tiktomato-skills",
+  "owner": {
+    "name": "TikTomato",
+    "email": "contact@tiktomato.com"
+  },
+  "metadata": {
+    "description": "AI image & video generation skills for TikTomato platform",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "tiktomato-image",
+      "description": "Generate AI images and videos using 20+ top models (GPT Image, FLUX.2 Pro, Seedream, Nano Banana PRO, Veo 3.1, and more)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/tiktomato-image"
+      ]
+    }
+  ]
+}
