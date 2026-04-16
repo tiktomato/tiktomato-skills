@@ -2,76 +2,71 @@
 
 > Agent Skills for [TikTomato](https://tiktomato.com) — AI image & video generation with 20+ top models.
 
+Supports **Claude Code**, **Cursor**, **Codex**, **Windsurf**, **Cline**, and [40+ more agents](https://github.com/vercel-labs/skills#available-agents).
+
 ## Available Skills
 
 | Skill | Description |
 |-------|-------------|
 | [tiktomato-image](./skills/tiktomato-image/) | Generate AI images and videos using GPT Image, FLUX.2 Pro, Seedream, Veo 3.1, and more |
 
-## Quick Setup
+## Install
 
-### 1. Get Your API Token
+### One Command (Recommended)
 
-Sign up at https://tiktomato.com and get your token at https://tiktomato.com/dashboard/api-keys
-
-### 2. Install the Skill
-
-Choose your platform:
-
-#### Claude Code
-
-**Option A: Plugin marketplace**
 ```bash
-/plugin marketplace add tiktomato/tiktomato-skills
-/plugin install tiktomato-image@tiktomato-skills
+npx skills add tiktomato/tiktomato-skills
 ```
 
-**Option B: Copy directly**
+This auto-detects your agent (Claude Code, Cursor, Codex, etc.) and installs to the correct directory.
+
 ```bash
-cp -r skills/tiktomato-image .claude/skills/
-echo 'TIKTOMATO_TOKEN=ak_your_token_here' >> .env
+# Install to a specific agent
+npx skills add tiktomato/tiktomato-skills -a claude-code
+
+# Install globally (available across all projects)
+npx skills add tiktomato/tiktomato-skills -g
+
+# List available skills first
+npx skills add tiktomato/tiktomato-skills --list
 ```
 
-#### Cursor
+### Manual Install
+
+If you prefer, copy the skill file directly:
 
 ```bash
+# Claude Code
+cp skills/tiktomato-image/SKILL.md .claude/skills/tiktomato-image.md
+
+# Cursor
 cp skills/tiktomato-image/SKILL.md .cursor/rules/tiktomato-image.md
+
+# Windsurf
+cp skills/tiktomato-image/SKILL.md .windsurf/rules/tiktomato-image.md
+
+# Cline
+cp skills/tiktomato-image/SKILL.md .cline/instructions/tiktomato-image.md
+
+# Any agent — paste SKILL.md content into your agent's instructions
+```
+
+## Setup
+
+1. Get your API token at https://tiktomato.com/dashboard/api-keys
+2. Set the environment variable:
+
+```bash
 export TIKTOMATO_TOKEN=ak_your_token_here
 ```
 
-#### OpenAI Codex
-
-```bash
-cp skills/tiktomato-image/SKILL.md codex-instructions/tiktomato-image.md
-```
-
-Or use our ChatGPT GPT directly: [TikTomato GPT](https://chatgpt.com/g/g-69e097b77df08191b59880068041ab05-tiktomato-image-video-generator)
-
-#### Windsurf
-
-```bash
-cp skills/tiktomato-image/SKILL.md .windsurf/rules/tiktomato-image.md
-```
-
-#### Cline
-
-```bash
-cp skills/tiktomato-image/SKILL.md .cline/instructions/tiktomato-image.md
-```
-
-#### Any Agent (Universal)
-
-Simply copy the content of [`skills/tiktomato-image/SKILL.md`](./skills/tiktomato-image/SKILL.md) into your agent's custom instructions or system prompt. It works with any AI agent that can execute shell commands.
-
-### 3. Start Using
-
-Ask your AI agent:
+3. Ask your AI agent:
 
 > "Use TikTomato to generate a watercolor painting of a mountain landscape"
 
 > "Generate a professional headshot using GPT Image 1.5"
 
-> "Remove the background from this image using BiRefNet"
+> "Remove the background from this image"
 
 ## Links
 
