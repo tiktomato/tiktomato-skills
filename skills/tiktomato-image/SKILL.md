@@ -35,7 +35,7 @@ curl -s https://tiktomato.com/llms/seedream@volcengine
 ### Step 2: Generate an Image
 
 ```bash
-curl -X POST https://api.tiktomato.com/v2/generate/{modelId} \
+curl -X POST https://tiktomato.com/v2/generate/{modelId} \
   -H "Authorization: Bearer $TIKTOMATO_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"prompt": "your description here"}'
@@ -44,7 +44,7 @@ curl -X POST https://api.tiktomato.com/v2/generate/{modelId} \
 ### Step 3: Poll for Results
 
 ```bash
-curl https://api.tiktomato.com/v2/tasks/{task_id} \
+curl https://tiktomato.com/v2/tasks/{task_id} \
   -H "Authorization: Bearer $TIKTOMATO_TOKEN"
 ```
 
@@ -81,7 +81,7 @@ Each model may have additional parameters. Use `curl https://tiktomato.com/llms/
 ### Text to Image
 
 ```bash
-curl -X POST https://api.tiktomato.com/v2/generate/nano-banana-pro@ke \
+curl -X POST https://tiktomato.com/v2/generate/nano-banana-pro@ke \
   -H "Authorization: Bearer $TIKTOMATO_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -94,7 +94,7 @@ curl -X POST https://api.tiktomato.com/v2/generate/nano-banana-pro@ke \
 ### Image to Image (Style Transfer)
 
 ```bash
-curl -X POST https://api.tiktomato.com/v2/generate/gpt-image-15@ke \
+curl -X POST https://tiktomato.com/v2/generate/gpt-image-15@ke \
   -H "Authorization: Bearer $TIKTOMATO_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -107,7 +107,7 @@ curl -X POST https://api.tiktomato.com/v2/generate/gpt-image-15@ke \
 ### Background Removal
 
 ```bash
-curl -X POST https://api.tiktomato.com/v2/generate/birefnet@fal \
+curl -X POST https://tiktomato.com/v2/generate/birefnet@fal \
   -H "Authorization: Bearer $TIKTOMATO_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -119,7 +119,7 @@ curl -X POST https://api.tiktomato.com/v2/generate/birefnet@fal \
 ### Video Generation
 
 ```bash
-curl -X POST https://api.tiktomato.com/v2/generate/veo3-t2v@ke \
+curl -X POST https://tiktomato.com/v2/generate/veo3-t2v@ke \
   -H "Authorization: Bearer $TIKTOMATO_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
